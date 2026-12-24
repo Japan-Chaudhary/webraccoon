@@ -5,6 +5,7 @@ import dns.resolver
 import random
 import string
 import time
+from core.scope_filter import filter_in_scope
 socket.setdefaulttimeout(3)
 
 def querry_crtsh(domain,retries=3 ,timeout=30):
@@ -31,7 +32,7 @@ def querry_crtsh(domain,retries=3 ,timeout=30):
             print(f"[!] crt.sh returned invalid JSON")
             break
 
-    print("[!] crt.sh unavailable after all retries — continuing with brute-force only")
+    print("[!] crt.sh unavailable after all retries - continuing with brute-force only")
     return []
 
 def parse_crtsh_results(raw_data):
@@ -97,7 +98,7 @@ def bruteforce_subdomains(domain, wordlist_path):
 def enumerate_subdomains(domain, wordlist_path="wordlists/subdomain-small.txt"):
     print(f"[*] Querrying crt.sh for {domain}...")
     raw_crtsh_data = querry_crtsh(domain)
-    crtsh_results = parse_crtsh_results(raw_crtsh_data)   # ← parse before using
+    crtsh_results = parse_crtsh_results(raw_crtsh_data)   
     print(f"[*] crt.sh found {len(crtsh_results)} subdomains")
 
     print(f"[*] Brute-forcing with wordlist...")
@@ -117,4 +118,8 @@ if __name__ == "__main__":
     import sys
     target = sys.argv[1] if len(sys.argv) > 1 else "nmap.org"
     results = enumerate_subdomains(target)
-    save_results(results,target)
+
+    in_scope_results = filter_in_scope(results)
+    print(f"[*] {len(in_scope_results)} of {len(results)} subdomains are in scope")
+
+    save_results(in_scope_results, target)

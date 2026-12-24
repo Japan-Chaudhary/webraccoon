@@ -1,10 +1,4 @@
 {
   "domain": "nmap.org",
-  "subdomains": [
-    "issues.nmap.org",
-    "nmap.org",
-    "svn.nmap.org",
-    "www.nmap.org",
-    "www.svn.nmap.org"
-  ]
+  "subdomains": []
 }

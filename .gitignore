@@ -1,1 +1,4 @@
 .env
+
+scans/subdomains.json
+core/scope.txt
